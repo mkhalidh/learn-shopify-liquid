@@ -1,5 +1,7 @@
 # Step 05: A Closer Look at a Theme's Files
 
+**Instructor:** Muhammad Khalid Hussain. [Portfolio](https://web-sepia-zeta-76e1668kme.vercel.app/)
+
 **Time needed:** 3 to 4 hours
 **What you need before this step:** [Step 04, Liquid practice lab](../step04_liquid_practice_lab)
 **Next step:** [Step 06, The Admin panel and how data reaches your code](../step06_admin_and_data)

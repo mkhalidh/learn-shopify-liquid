@@ -1,5 +1,7 @@
 # Step 02: Solution and Answer Key
 
+**Instructor:** Muhammad Khalid Hussain. [Portfolio](https://web-sepia-zeta-76e1668kme.vercel.app/)
+
 ## The full code for this exercise
 
 Here is the complete code, written the way it should look once every part of the exercise has been finished. You can type this exactly into your Custom Liquid box to check your own version against it.

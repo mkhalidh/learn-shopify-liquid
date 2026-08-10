@@ -1,5 +1,7 @@
 # Step 07: Solution and Answer Key
 
+**Instructor:** Muhammad Khalid Hussain. [Portfolio](https://web-sepia-zeta-76e1668kme.vercel.app/)
+
 ## The first file, a hero banner with repeatable badge blocks
 
 Create a file named `custom-hero.liquid` inside the `sections` folder, and put the following code inside it.

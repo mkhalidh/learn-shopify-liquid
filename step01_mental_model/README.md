@@ -1,5 +1,7 @@
 # Step 01: How an Online Store Actually Works
 
+**Instructor:** Muhammad Khalid Hussain. [Portfolio](https://web-sepia-zeta-76e1668kme.vercel.app/)
+
 **Time needed:** 2 to 3 hours
 **What you need before this step:** [Step 00, Getting set up for free](../step00_orientation_setup)
 **Next step:** [Step 02, Liquid basics, variables and tags](../step02_liquid_basics_variables_and_tags)

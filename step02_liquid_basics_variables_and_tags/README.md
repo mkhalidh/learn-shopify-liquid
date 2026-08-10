@@ -1,5 +1,7 @@
 # Step 02: Liquid Basics, Variables and Tags
 
+**Instructor:** Muhammad Khalid Hussain. [Portfolio](https://web-sepia-zeta-76e1668kme.vercel.app/)
+
 **Time needed:** 2 to 3 hours
 **What you need before this step:** [Step 01, How an online store actually works](../step01_mental_model)
 **Next step:** [Step 03, Liquid basics, objects and filters](../step03_liquid_objects_and_filters)

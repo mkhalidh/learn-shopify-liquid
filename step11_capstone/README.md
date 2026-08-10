@@ -1,5 +1,7 @@
 # Step 11: Final Project, Build a Full Store
 
+**Instructor:** Muhammad Khalid Hussain. [Portfolio](https://web-sepia-zeta-76e1668kme.vercel.app/)
+
 **Time needed:** 1 to 2 weeks, at your own pace
 **What you need before this step:** all of Steps 00 to 10
 **This is the last step in the course.**

@@ -1,5 +1,7 @@
 # Learn Shopify and Liquid: A Beginner Friendly, Free Course
 
+**Instructor:** Muhammad Khalid Hussain. [Portfolio](https://web-sepia-zeta-76e1668kme.vercel.app/)
+
 ### Go from knowing nothing about Shopify to building a real online store with your own custom code
 
 > This course is inspired by the step by step style of [panaverse/learn-nextjs](https://github.com/panaverse/learn-nextjs). It uses one folder for each step, and each folder has its own README file. This way you can learn from short and focused lessons instead of one very long page.
