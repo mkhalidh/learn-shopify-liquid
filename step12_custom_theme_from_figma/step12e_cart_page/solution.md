@@ -22,4 +22,4 @@ Here is an example of a good explanation. "Shopify does not know how much shippi
 
 **My empty cart page looks broken.** Make sure your entire cart markup, including the Order Summary, sits inside the `{% if cart.item_count > 0 %}` block, with the empty state written in the matching `{% else %}`.
 
-**Next sub-step:** 12f, Publishing the finished theme (coming soon)
+**Next sub-step:** [12f, Publishing the finished theme](../step12f_publishing)
