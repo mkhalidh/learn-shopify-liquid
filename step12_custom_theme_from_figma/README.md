@@ -32,10 +32,10 @@ Unlike the rest of this course, where each step is a short, separate lesson, thi
 | [12b](./step12b_homepage) | The homepage | The Homepage frame: hero, new arrivals, top selling, browse by dress style, testimonials |
 | [12c](./step12c_product_page) | The product page | The Product Detail Page frame: gallery, variant picker, cart, tabs |
 | [12d](./step12d_category_page) | The category page | The Category Page frame: real filters, sorting, and pagination |
-| 12e | The cart page | The Cart Page frame |
+| [12e](./step12e_cart_page) | The cart page | The Cart Page frame: real line items, quantity changes, and an order summary |
 | 12f | Publishing the finished theme | Making the theme ready to hand off or go live |
 
-Sub-steps 12e and 12f are being written next, and will appear here as they are ready. Start with 12a.
+Sub-step 12f is being written next, and will appear here once it is ready. Start with 12a.
 
 ---
 

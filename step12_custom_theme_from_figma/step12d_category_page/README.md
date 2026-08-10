@@ -4,7 +4,7 @@
 
 **Time needed:** 4 to 6 hours
 **What you need before this step:** [Step 12c, The product page](../step12c_product_page), and [Step 09, Products, collections, the cart, and forms](../../step09_product_collection_cart)
-**Next sub-step:** 12e, The cart page (coming soon)
+**Next sub-step:** [12e, The cart page](../step12e_cart_page)
 
 ---
 
@@ -203,4 +203,4 @@ A complete, working copy of the theme exactly as it should look at the end of th
 
 ---
 
-**Next sub-step:** 12e, The cart page (coming soon)
+**Next sub-step:** [12e, The cart page](../step12e_cart_page)
