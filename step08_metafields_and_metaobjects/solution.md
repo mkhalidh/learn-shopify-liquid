@@ -1,5 +1,7 @@
 # Step 08: Solution and Answer Key
 
+**Instructor:** Muhammad Khalid Hussain. [Portfolio](https://web-sepia-zeta-76e1668kme.vercel.app/)
+
 ## Part one, showing the two metafields on the product page
 
 Add the following code near the top of your product section file, such as `main-product.liquid`.

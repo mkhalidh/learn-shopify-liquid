@@ -1,5 +1,7 @@
 # Step 04: Liquid Practice Lab
 
+**Instructor:** Muhammad Khalid Hussain. [Portfolio](https://web-sepia-zeta-76e1668kme.vercel.app/)
+
 **Time needed:** 2 to 3 hours
 **What you need before this step:** [Step 03, Liquid basics, objects and filters](../step03_liquid_objects_and_filters)
 **Next step:** [Step 05, A closer look at a theme's files](../step05_theme_anatomy)

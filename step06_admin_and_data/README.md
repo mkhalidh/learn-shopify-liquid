@@ -1,5 +1,7 @@
 # Step 06: The Admin Panel and How Data Reaches Your Code
 
+**Instructor:** Muhammad Khalid Hussain. [Portfolio](https://web-sepia-zeta-76e1668kme.vercel.app/)
+
 **Time needed:** 3 hours
 **What you need before this step:** [Step 05, A closer look at a theme's files](../step05_theme_anatomy)
 **Next step:** [Step 07, Sections, blocks, and the Theme Editor](../step07_sections_and_blocks)

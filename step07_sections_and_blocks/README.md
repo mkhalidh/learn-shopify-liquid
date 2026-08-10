@@ -1,5 +1,7 @@
 # Step 07: Sections, Blocks, and the Theme Editor
 
+**Instructor:** Muhammad Khalid Hussain. [Portfolio](https://web-sepia-zeta-76e1668kme.vercel.app/)
+
 **Time needed:** 4 to 5 hours
 **What you need before this step:** [Step 06, The Admin panel and how data reaches your code](../step06_admin_and_data)
 **Next step:** [Step 08, Adding your own custom data](../step08_metafields_and_metaobjects)

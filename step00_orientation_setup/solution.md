@@ -1,5 +1,7 @@
 # Step 00: Solution and Answer Key
 
+**Instructor:** Muhammad Khalid Hussain. [Portfolio](https://web-sepia-zeta-76e1668kme.vercel.app/)
+
 This step does not ask you to write any code, so there is no single correct answer to copy. Instead, here is a checklist you can use to make sure your setup is complete, and a simple explanation of what each Admin section is actually for.
 
 ## Checklist: is your setup complete?

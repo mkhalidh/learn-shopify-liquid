@@ -1,5 +1,7 @@
 # Step 10: Working on Your Computer, and Saving Your Work with Git
 
+**Instructor:** Muhammad Khalid Hussain. [Portfolio](https://web-sepia-zeta-76e1668kme.vercel.app/)
+
 **Time needed:** 2 to 3 hours
 **What you need before this step:** [Step 09, Products, collections, the cart, and forms](../step09_product_collection_cart)
 **Next step:** [Step 11, Final project, build a full store](../step11_capstone)

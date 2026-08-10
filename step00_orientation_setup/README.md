@@ -1,5 +1,7 @@
 # Step 00: Getting Set Up for Free
 
+**Instructor:** Muhammad Khalid Hussain. [Portfolio](https://web-sepia-zeta-76e1668kme.vercel.app/)
+
 **Time needed:** 1 to 2 hours
 **What you need before this step:** Nothing. This is the very first step. You do not need a Shopify store yet. You will create one during this step.
 **Next step:** [Step 01, How an online store actually works](../step01_mental_model)

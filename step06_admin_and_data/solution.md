@@ -1,5 +1,7 @@
 # Step 06: Solution and Answer Key
 
+**Instructor:** Muhammad Khalid Hussain. [Portfolio](https://web-sepia-zeta-76e1668kme.vercel.app/)
+
 Just like Step 05, this is a hands on setup exercise, and not a puzzle with a single exact answer. Here is what doing it correctly looks like, along with an explanation of which file is actually responsible for the result you see.
 
 ## A checklist for success

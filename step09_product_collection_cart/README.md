@@ -1,5 +1,7 @@
 # Step 09: Products, Collections, the Cart, and Forms
 
+**Instructor:** Muhammad Khalid Hussain. [Portfolio](https://web-sepia-zeta-76e1668kme.vercel.app/)
+
 **Time needed:** 4 to 5 hours
 **What you need before this step:** [Step 08, Adding your own custom data](../step08_metafields_and_metaobjects)
 **Next step:** [Step 10, Working on your computer, and saving your work with Git](../step10_local_dev_and_git)

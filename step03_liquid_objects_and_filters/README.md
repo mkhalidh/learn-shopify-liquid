@@ -1,5 +1,7 @@
 # Step 03: Liquid Basics, Objects and Filters
 
+**Instructor:** Muhammad Khalid Hussain. [Portfolio](https://web-sepia-zeta-76e1668kme.vercel.app/)
+
 **Time needed:** 2 to 3 hours
 **What you need before this step:** [Step 02, Liquid basics, variables and tags](../step02_liquid_basics_variables_and_tags)
 **Next step:** [Step 04, Liquid practice lab](../step04_liquid_practice_lab)
