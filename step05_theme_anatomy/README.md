@@ -26,6 +26,8 @@ You already had a quick look at a theme's folders back in Step 01, and you have 
 
 ## How a page is actually built out of these pieces
 
+![A five step diagram showing a request coming in, the layout running first as the outer frame, the template filling that frame in, the template listing out its sections, and a section using a snippet](./images/page-build-flow.webp)
+
 ```
 A request comes in for a page
    The layout file runs first. This is the frame, such as the header, the footer, and the page's basic setup.
