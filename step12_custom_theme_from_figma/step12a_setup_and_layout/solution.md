@@ -11,6 +11,17 @@ This sub-step is a hands on build, not a puzzle with one exact answer, since the
 - A header appears on every page, showing your store's name in the bold display font, a real navigation menu pulled from Admin with the links Shop, On Sale, New Arrivals, and Brands, a rounded search bar, and account and cart icons.
 - A footer appears on every page, with a working newsletter signup form matching the real heading text, a logo and tagline with social icons, four real link columns pulled from four real menus in Admin, payment badges, and a copyright line.
 - Adding a product to your cart updates the small number badge on the cart icon, without you needing to write any extra code for that part, since `cart.item_count` updates automatically.
+- Running `shopify theme push` creates a new, unpublished theme visible in Admin, under Online Store, then Themes, and previewing it shows the real, working header and footer, not just your local `theme dev` session.
+
+## What each file you created is actually for, in one line each
+
+- `config/settings_schema.json`: identifies your theme to Shopify, and is where theme wide settings would live if you added any.
+- `locales/en.default.json`: holds translated text, required for a theme to be valid, even left empty here.
+- `templates/index.json`: tells Shopify which sections appear on the homepage, and in what order.
+- `sections/placeholder.liquid`: a temporary stand in section, deleted once the real homepage exists in sub-step 12b.
+- `layout/theme.liquid`: the shared frame around every page, header, footer, and the required Shopify tracking code.
+- `sections/header.liquid` and `sections/footer.liquid`: the real, reusable navigation and footer, built from real settings and blocks.
+- `assets/base.css`: every visual style for the theme so far, loaded once from `theme.liquid`.
 
 ## Common mistakes and how to fix them
 
