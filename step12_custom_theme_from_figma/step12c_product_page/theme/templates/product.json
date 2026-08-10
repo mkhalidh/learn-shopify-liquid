@@ -1,0 +1,10 @@
+{
+  "sections": {
+    "main": { "type": "main-product" },
+    "related": {
+      "type": "product-grid",
+      "settings": { "heading": "YOU MIGHT ALSO LIKE" }
+    }
+  },
+  "order": ["main", "related"]
+}

@@ -32,4 +32,4 @@ Here is an example of a good explanation. "The product grid section never types 
 
 **My hero stats do not update when I add a new block.** Make sure you are reading `block.settings.number` and `block.settings.label` inside the `{% for block in section.blocks %}` loop, not a hardcoded value copied from an earlier block.
 
-**Next sub-step:** 12c, The product page (coming soon)
+**Next sub-step:** [12c, The product page](../step12c_product_page)

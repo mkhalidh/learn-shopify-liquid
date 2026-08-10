@@ -4,7 +4,7 @@
 
 **Time needed:** 5 to 7 hours
 **What you need before this step:** [Step 12a, A blank theme, and the shared layout](../step12a_setup_and_layout)
-**Next sub-step:** 12c, The product page (coming soon)
+**Next sub-step:** [12c, The product page](../step12c_product_page)
 
 ---
 
@@ -405,4 +405,4 @@ A complete, working copy of the theme exactly as it should look at the end of th
 
 ---
 
-**Next sub-step:** 12c, The product page (coming soon)
+**Next sub-step:** [12c, The product page](../step12c_product_page)
