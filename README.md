@@ -61,6 +61,7 @@ Please go through the steps in order. Steps 00 to 04 build the foundation for ev
 | [09](./step09_product_collection_cart) | Products, collections, the cart, and forms | 4 to 5 hours | Letting customers choose options, filter products, and add items to their cart |
 | [10](./step10_local_dev_and_git) | Working on your computer, and saving your work with Git | 2 to 3 hours | Treating your theme like any other coding project |
 | [11](./step11_capstone) | Final project: build a full store | 1 to 2 weeks | Build a real store from scratch that you can show to others |
+| [12 (bonus)](./step12_custom_theme_from_figma) | Building a custom theme from a Figma design | several days | Building a theme with nothing borrowed from Dawn, matching a real Figma file exactly |
 
 ## A suggested pace
 
