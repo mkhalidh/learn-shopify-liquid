@@ -106,6 +106,10 @@ Most people finish this course in about three to eight weeks, depending on their
 
 By the end of this course, you will be able to build a complete, custom Shopify store from scratch, including your own custom sections, your own custom data using metafields and metaobjects, working product filtering, and a shopping cart that updates without reloading the page.
 
+## License
+
+This course was created by Muhammad Khalid Hussain and took real time and effort to put together. You are welcome to learn from it, and even teach from it in your own paid or free courses, but please always give clear credit to Muhammad Khalid Hussain, with a link to [his portfolio](https://web-sepia-zeta-76e1668kme.vercel.app/), wherever you use it. Selling this material itself, such as repackaging and reselling this repository or its content as a paid product, is not allowed. Full terms are in the [LICENSE](./LICENSE) file.
+
 ---
 
 ### One last note before you begin
