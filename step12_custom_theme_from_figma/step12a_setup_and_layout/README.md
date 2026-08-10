@@ -34,11 +34,13 @@ mkdir layout templates sections snippets assets config locales
 
 **What you should see.** If you open this folder in VS Code now, you should see seven empty folders, named exactly `layout`, `templates`, `sections`, `snippets`, `assets`, `config`, and `locales`, and nothing else yet.
 
-## Part 3: Creating the smallest set of files Shopify actually requires
+## Part 3: Creating the smallest set of files Shopify actually requires, and why each one exists
 
-A Shopify theme will not run at all unless a few specific files exist, even if they are mostly empty. Let us create each one now.
+A Shopify theme will not run at all unless a few specific files exist, even if they are mostly empty. Before creating each one, let us be clear about what it actually does and why Shopify needs it, not just what to type into it.
 
-1. Inside `config`, create a new file named `settings_schema.json`, and put the following inside it. This is the absolute minimum this file is allowed to contain.
+**`config/settings_schema.json`, and why it exists.** Every theme needs at least one file describing its own theme wide settings, things like a favicon, a color scheme, or a font choice, that live under "Theme settings" in the Theme Editor, separate from any one section. Even if you are not adding any custom settings yet, Shopify still requires this file to exist, with at least a `theme_info` entry identifying the theme's name, author, and version. Without it, Shopify does not recognize the folder as a valid theme at all.
+
+Inside `config`, create a new file named `settings_schema.json`, and put the following inside it. This is the absolute minimum this file is allowed to contain.
 
 ```json
 [
@@ -51,13 +53,17 @@ A Shopify theme will not run at all unless a few specific files exist, even if t
 ]
 ```
 
-2. Inside `locales`, create a new file named `en.default.json`, and put just this inside it, for now.
+**`locales/en.default.json`, and why it exists.** This file holds translated text for your theme, the words your own code refers to using the `t` filter, such as `{{ 'general.search' | t }}`, so a store can support more than one language later without you rewriting your templates. Shopify requires at least one default locale file to exist for a theme to be considered valid, even if, like in this project, you choose to write all of your own text directly in English inside your Liquid files instead of using translation keys.
+
+Inside `locales`, create a new file named `en.default.json`, and put just this inside it, for now.
 
 ```json
 {}
 ```
 
-3. Inside `templates`, create a new file named `index.json`. This file decides what shows up on your homepage. For now, we will point it at a temporary placeholder section, since we have not built the real homepage yet, that comes in sub-step 12b.
+**`templates/index.json`, and why it exists.** Remember from Step 05, a template file is what decides which sections appear on one specific type of page, and in what order. `index.json` is the specific, required name for the homepage's template. Without it, Shopify has no idea what to render when someone visits your store's homepage. For now, we will point it at a temporary placeholder section, since we have not built the real homepage yet, that comes in sub-step 12b.
+
+Inside `templates`, create a new file named `index.json`, and put the following inside it.
 
 ```json
 {
@@ -70,7 +76,9 @@ A Shopify theme will not run at all unless a few specific files exist, even if t
 }
 ```
 
-4. Inside `sections`, create a file named `placeholder.liquid`, and put this inside it.
+**`sections/placeholder.liquid`, and why it exists.** This is not a file Shopify requires by name, we are creating it purely as a temporary stand in, so that `index.json` above has a real section to point at, and your theme has something to actually render, instead of erroring out with nothing to show. We will delete this file in sub-step 12b, once the real homepage sections exist.
+
+Inside `sections`, create a file named `placeholder.liquid`, and put this inside it.
 
 ```liquid
 <div style="padding: 120px 20px; text-align: center;">
@@ -82,7 +90,7 @@ A Shopify theme will not run at all unless a few specific files exist, even if t
 {% endschema %}
 ```
 
-**What you should see.** Your theme now has the smallest possible set of files needed for Shopify to accept it as a real theme, even though it does nothing useful yet.
+**What you should see.** Your theme now has the smallest possible set of files needed for Shopify to accept it as a real theme, even though it does nothing useful yet. Every file you just created has a specific, required job, nothing here was arbitrary.
 
 ## Part 4: Connecting this new, empty theme to your development store
 
@@ -563,6 +571,23 @@ Notice that each footer column is its own **block**, exactly like you practiced 
 
 **What you should see.** A black, rounded newsletter band with the exact heading from the design, a logo and tagline with social icons on the left, four real link columns, and a bottom row with payment badges and a copyright line, all matching the real Figma footer.
 
+## Part 9: Adding this theme to your Shopify store for real
+
+Everything so far has only existed inside your `shopify theme dev` session, a temporary, live preview link. Nobody else can see it, and it disappears the moment you close your terminal. That command never actually saves anything into your store's Admin. Now let us fix that, and put a real, saved copy of this theme onto your store, the same way you would before showing it to a client or a teammate.
+
+1. Stop your `shopify theme dev` session if it is still running, by pressing Ctrl and C together in that terminal window.
+2. In the same `figma-shop-theme` folder, run the following command.
+
+```bash
+shopify theme push
+```
+
+3. The CLI will ask which theme you want to push to. Choose the option to create a new, unpublished theme, and give it a name you will recognize, such as "Figma Shop Theme, Step 12a."
+
+**What you should see.** Once it finishes, log in to Admin, click Online Store, then Themes. Scroll down to the section below your current live theme, and you should now see your new theme listed there by the exact name you gave it, marked as unpublished. Click Preview on it, and you should see the exact same header and footer you just built, now running as a real, saved theme inside your store, not just a temporary local session.
+
+This is the same `shopify theme push` command you first learned in Step 10, and the same rule applies here that applied there: pushing to an **unpublished** theme, like you just did, is always safe, since it never touches what your real customers see. You will only make a theme live, meaning visible to real customers, once we reach the final publishing sub-step, 12f. From this point forward, get into the habit of running `shopify theme push` again at the end of every sub-step in this module, so your progress is always backed up as a real, visible theme in Admin, not only sitting on your own computer.
+
 ---
 
 ## The exercise for this sub-step
@@ -570,6 +595,7 @@ Notice that each footer column is its own **block**, exactly like you practiced 
 1. Open the Figma file, and use the Inspect panel, the way you practiced earlier, to double check the exact spacing values used in this sub-step's CSS, and adjust anything that does not match what you measure yourself.
 2. Confirm your header's cart icon correctly shows a small number badge after you add a product to your cart from your storefront, and that the badge disappears again once the cart is empty.
 3. Confirm all four footer columns show the correct real links, by creating the four menus in Admin exactly as listed in Part 8, and assigning them to the right blocks.
+4. Run `shopify theme push`, and confirm your new theme appears in Admin, under Online Store, then Themes, marked as unpublished, and that previewing it shows your real header and footer.
 
 **When you are done, check your work here:** [solution.md](./solution.md)
 

@@ -10,6 +10,15 @@ Like Step 12a, this is a hands on build, so the full, correct code lives in this
 - Both New Arrivals and Top Selling use the same `product-grid.liquid` file, each pointed at a different real collection, showing real product titles, real formatted prices, and a Sold out label only on unavailable products.
 - The category grid shows four tiles in an uneven layout, two small, two wide, matching the real Figma bento layout.
 - The testimonials section shows real cards with stars, a name, an optional verified badge, and a quote.
+- Running `shopify theme push` again, into your same existing unpublished theme from Step 12a, updates its live preview in Admin to show the complete, real homepage.
+
+## What each new file you created is actually for, in one line each
+
+- `sections/hero.liquid`: the top banner, with a real heading, body text, button, and reusable stat blocks.
+- `sections/brand-strip.liquid`: a strip of logo images a store owner uploads themselves, standing in for the trademarked logos shown in the Figma file.
+- `sections/product-grid.liquid`: one reusable section, used twice, that loops over a real Shopify collection instead of hardcoded products.
+- `sections/category-grid.liquid`: the bento style category tiles, sized small or wide per block.
+- `sections/testimonials.liquid`: real customer quote cards, built from blocks, not the fake reviews shown in the design file.
 
 ## An example answer for the final question
 

@@ -374,6 +374,21 @@ Unlike the fake product ratings from Part 5, real customer testimonials that a s
 
 3. Add all of the CSS for this sub-step to the bottom of your `base.css` file. The full, exact styling for every section above is available in this sub-step's [`theme/assets/base.css`](./theme/assets/base.css) file, so you can copy it directly or use it to check your own.
 
+## Part 8: Pushing your updated homepage to Shopify
+
+You already did this once at the end of Step 12a, and the habit continues here. Now that the homepage is real, push this progress up to the same unpublished theme in Admin, so it reflects your finished work, not just the empty placeholder from before.
+
+1. Make sure `shopify theme dev` is stopped, the same way as before, by pressing Ctrl and C in that terminal.
+2. Run the same command again.
+
+```bash
+shopify theme push
+```
+
+3. This time, when asked which theme to push to, choose the existing unpublished theme you created in Step 12a, instead of creating a brand new one, so this stays one continuous project instead of scattering across several separate theme entries in Admin.
+
+**What you should see.** Back in Admin, under Online Store, then Themes, previewing your unpublished theme now shows the full homepage, hero, brand strip, both product grids, the category bento grid, and testimonials, exactly as it appears in your local preview.
+
 ---
 
 ## The exercise for this sub-step
@@ -382,6 +397,7 @@ Unlike the fake product ratings from Part 5, real customer testimonials that a s
 2. Add a fourth stat block to your Hero section through the Theme Editor, without touching any code, and confirm it appears correctly, proving the block is genuinely reusable.
 3. Mark one product in your New Arrivals collection as unavailable, and confirm only that product shows the Sold out label.
 4. Write one sentence explaining, in your own words, why the product grid section does not contain any hardcoded product names, and why that matters for a real store.
+5. Run `shopify theme push` again, pushing to your same existing unpublished theme, and confirm the live preview in Admin now shows your complete homepage.
 
 **When you are done, check your work here:** [solution.md](./solution.md)
 
