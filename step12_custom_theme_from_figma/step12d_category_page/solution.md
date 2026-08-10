@@ -23,4 +23,4 @@ Here is an example of a good explanation. "The filter sidebar loops over `collec
 
 **Sorting does not seem to do anything.** Make sure your `<select>` element's `name` attribute is exactly `sort_by`, and that `onchange="this.form.submit()"` is present, so choosing a new option actually submits the form.
 
-**Next sub-step:** 12e, The cart page (coming soon)
+**Next sub-step:** [12e, The cart page](../step12e_cart_page)
