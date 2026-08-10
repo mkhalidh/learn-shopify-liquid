@@ -24,6 +24,8 @@ Imagine a customer clicks a link that takes them to a page for a product called 
 4. Your code, written in the Liquid language, takes that information and turns it into a real webpage, made of HTML.
 5. The finished webpage is sent back to the customer's browser, and the customer sees the product page.
 
+![A five step diagram showing a browser requesting a page, Shopify fetching the data, Shopify finding the matching template, Liquid building the HTML, and the finished page being sent back to the browser](./images/request-lifecycle.webp)
+
 Out of all these steps, only step four is something you actually build. Every other step, such as finding the product, checking if it is in stock, and remembering what is inside a customer's cart, is already handled for you by Shopify.
 
 ## Admin, Theme, and Storefront, explained together
