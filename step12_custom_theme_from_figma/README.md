@@ -33,9 +33,9 @@ Unlike the rest of this course, where each step is a short, separate lesson, thi
 | [12c](./step12c_product_page) | The product page | The Product Detail Page frame: gallery, variant picker, cart, tabs |
 | [12d](./step12d_category_page) | The category page | The Category Page frame: real filters, sorting, and pagination |
 | [12e](./step12e_cart_page) | The cart page | The Cart Page frame: real line items, quantity changes, and an order summary |
-| 12f | Publishing the finished theme | Making the theme ready to hand off or go live |
+| [12f](./step12f_publishing) | Publishing the finished theme | Making the theme mobile responsive, a final QA pass, and going live |
 
-Sub-step 12f is being written next, and will appear here once it is ready. Start with 12a.
+This module is now complete, all six sub-steps, 12a through 12f, are written and ready. Start with 12a.
 
 ---
 

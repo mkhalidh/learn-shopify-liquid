@@ -4,7 +4,7 @@
 
 **Time needed:** 3 to 5 hours
 **What you need before this step:** [Step 12d, The category page](../step12d_category_page), and [Step 09, Products, collections, the cart, and forms](../../step09_product_collection_cart)
-**Next sub-step:** 12f, Publishing the finished theme (coming soon)
+**Next sub-step:** [12f, Publishing the finished theme](../step12f_publishing)
 
 ---
 
@@ -215,4 +215,4 @@ A complete, working copy of the theme exactly as it should look at the end of th
 
 ---
 
-**Next sub-step:** 12f, Publishing the finished theme (coming soon)
+**Next sub-step:** [12f, Publishing the finished theme](../step12f_publishing)
