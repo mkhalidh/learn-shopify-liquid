@@ -1,0 +1,212 @@
+<nav class="breadcrumb">
+  <a href="/">Home</a>
+  {% if product.type != blank %}
+    <span>/</span>
+    <a href="{{ routes.all_products_collection_url }}?q=product_type:{{ product.type | url_encode }}">{{ product.type }}</a>
+  {% endif %}
+  <span>/</span>
+  <span>{{ product.title }}</span>
+</nav>
+
+<section class="product">
+  <div class="product__gallery">
+    <div class="product__main-image">
+      {% if product.featured_image %}
+        <img
+          id="ProductMainImage"
+          src="{{ product.featured_image | image_url: width: 700 }}"
+          alt="{{ product.featured_image.alt | default: product.title }}"
+        >
+      {% endif %}
+    </div>
+    {% if product.images.size > 1 %}
+      <div class="product__thumbnails">
+        {% for image in product.images limit: 3 %}
+          <button type="button" class="product__thumbnail" data-full-image="{{ image | image_url: width: 700 }}">
+            <img src="{{ image | image_url: width: 200 }}" alt="{{ image.alt | default: product.title }}">
+          </button>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="product__info">
+    <h1 class="product__title">{{ product.title }}</h1>
+
+    <p class="product__price">
+      {{ product.selected_or_first_available_variant.price | money }}
+      {% if product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price %}
+        <span class="product__compare-price">{{ product.selected_or_first_available_variant.compare_at_price | money }}</span>
+      {% endif %}
+    </p>
+
+    <p class="product__description">{{ product.description }}</p>
+
+    {% form 'product', product, id: 'ProductForm' %}
+      {% for option in product.options_with_values %}
+        <div class="product__option">
+          <p class="product__option-label">{{ option.name }}</p>
+          <div class="product__option-values" data-option-position="{{ option.position }}">
+            {% for value in option.values %}
+              <button
+                type="button"
+                class="option-value {% if value == option.selected_value %}option-value--selected{% endif %} {% if option.name == 'Color' %}option-value--swatch{% endif %}"
+                data-option-position="{{ option.position }}"
+                data-value="{{ value | escape }}"
+                {% if option.name == 'Color' %}style="background: {{ value | downcase }};"{% endif %}
+              >
+                {% unless option.name == 'Color' %}{{ value }}{% endunless %}
+              </button>
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+
+      <input type="hidden" name="id" id="ProductVariantId" value="{{ product.selected_or_first_available_variant.id }}">
+
+      <script type="application/json" id="ProductVariants">
+        {{ product.variants | json }}
+      </script>
+
+      <div class="product__quantity-and-cart">
+        <div class="quantity-selector">
+          <button type="button" id="QuantityMinus" aria-label="Decrease quantity">&minus;</button>
+          <input type="number" name="quantity" id="QuantityInput" value="1" min="1">
+          <button type="button" id="QuantityPlus" aria-label="Increase quantity">&plus;</button>
+        </div>
+
+        <button type="submit" id="AddToCartButton" class="add-to-cart-button" {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %}>
+          {% if product.selected_or_first_available_variant.available %}Add to Cart{% else %}Sold out{% endif %}
+        </button>
+      </div>
+    {% endform %}
+
+    <div class="product__tabs">
+      <div class="product__tab-buttons">
+        <button type="button" class="product__tab-button product__tab-button--active" data-tab="details">Product Details</button>
+        <button type="button" class="product__tab-button" data-tab="reviews">Rating &amp; Reviews</button>
+        <button type="button" class="product__tab-button" data-tab="faqs">FAQs</button>
+      </div>
+
+      <div class="product__tab-panel" data-tab-panel="details">
+        {% if product.metafields.custom.material != blank %}
+          <p><strong>Material:</strong> {{ product.metafields.custom.material }}</p>
+        {% endif %}
+        {% if product.metafields.custom.care_instructions != blank %}
+          <p><strong>Care instructions:</strong> {{ product.metafields.custom.care_instructions }}</p>
+        {% endif %}
+        <p>{{ product.description }}</p>
+      </div>
+
+      <div class="product__tab-panel" data-tab-panel="reviews" hidden>
+        <p>This store does not have real customer reviews connected yet. A real store would connect a genuine reviews app here, showing only real reviews left by real customers, never made up ones.</p>
+      </div>
+
+      <div class="product__tab-panel" data-tab-panel="faqs" hidden>
+        {% if product.metafields.custom.faqs != blank %}
+          {{ product.metafields.custom.faqs }}
+        {% else %}
+          <p>No FAQs added for this product yet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var variants = JSON.parse(document.getElementById('ProductVariants').textContent);
+    var variantIdInput = document.getElementById('ProductVariantId');
+    var addToCartButton = document.getElementById('AddToCartButton');
+    var mainImage = document.getElementById('ProductMainImage');
+
+    function getSelectedOptions() {
+      var selected = [];
+      document.querySelectorAll('.product__option-values').forEach(function (group) {
+        var active = group.querySelector('.option-value--selected');
+        selected[Number(group.dataset.optionPosition) - 1] = active ? active.dataset.value : null;
+      });
+      return selected;
+    }
+
+    function findMatchingVariant() {
+      var selected = getSelectedOptions();
+      return variants.find(function (variant) {
+        return selected.every(function (value, index) {
+          return variant['option' + (index + 1)] === value;
+        });
+      });
+    }
+
+    function updateForSelectedVariant() {
+      var match = findMatchingVariant();
+      if (!match) return;
+      variantIdInput.value = match.id;
+      addToCartButton.disabled = !match.available;
+      addToCartButton.textContent = match.available ? 'Add to Cart' : 'Sold out';
+    }
+
+    document.querySelectorAll('.option-value').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var group = button.closest('.product__option-values');
+        group.querySelectorAll('.option-value').forEach(function (btn) {
+          btn.classList.remove('option-value--selected');
+        });
+        button.classList.add('option-value--selected');
+        updateForSelectedVariant();
+      });
+    });
+
+    document.querySelectorAll('.product__thumbnail').forEach(function (thumb) {
+      thumb.addEventListener('click', function () {
+        mainImage.src = thumb.dataset.fullImage;
+      });
+    });
+
+    var quantityInput = document.getElementById('QuantityInput');
+    document.getElementById('QuantityMinus').addEventListener('click', function () {
+      quantityInput.value = Math.max(1, Number(quantityInput.value) - 1);
+    });
+    document.getElementById('QuantityPlus').addEventListener('click', function () {
+      quantityInput.value = Number(quantityInput.value) + 1;
+    });
+
+    document.querySelectorAll('.product__tab-button').forEach(function (tabButton) {
+      tabButton.addEventListener('click', function () {
+        document.querySelectorAll('.product__tab-button').forEach(function (btn) {
+          btn.classList.remove('product__tab-button--active');
+        });
+        tabButton.classList.add('product__tab-button--active');
+
+        document.querySelectorAll('.product__tab-panel').forEach(function (panel) {
+          panel.hidden = panel.dataset.tabPanel !== tabButton.dataset.tab;
+        });
+      });
+    });
+
+    document.getElementById('ProductForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+      fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: variantIdInput.value, quantity: Number(quantityInput.value) })
+      })
+        .then(function (response) { return response.json(); })
+        .then(function () { return fetch('/cart.js'); })
+        .then(function (response) { return response.json(); })
+        .then(function (cart) {
+          var cartCount = document.querySelector('.site-header__cart-count');
+          if (cartCount) {
+            cartCount.textContent = cart.item_count;
+          }
+        });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Main product",
+  "settings": []
+}
+{% endschema %}

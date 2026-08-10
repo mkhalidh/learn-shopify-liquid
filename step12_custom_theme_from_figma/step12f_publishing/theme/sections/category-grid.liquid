@@ -1,0 +1,49 @@
+<section class="category-grid">
+  <h2 class="category-grid__heading">{{ section.settings.heading }}</h2>
+
+  <div class="category-grid__tiles">
+    {% for block in section.blocks %}
+      <a href="{{ block.settings.link }}" class="category-tile category-tile--{{ block.settings.size }}" {{ block.shopify_attributes }}>
+        {% if block.settings.image %}
+          <img src="{{ block.settings.image | image_url: width: 700 }}" alt="{{ block.settings.label }}" loading="lazy">
+        {% endif %}
+        <span class="category-tile__label">{{ block.settings.label }}</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Category grid",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "BROWSE BY DRESS STYLE" }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Category tile",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Casual" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "select", "id": "size", "label": "Tile size", "options": [
+          { "value": "small", "label": "Small" },
+          { "value": "wide", "label": "Wide" }
+        ], "default": "small" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Category grid",
+      "blocks": [
+        { "type": "tile", "settings": { "label": "Casual", "size": "small" } },
+        { "type": "tile", "settings": { "label": "Formal", "size": "wide" } },
+        { "type": "tile", "settings": { "label": "Party", "size": "wide" } },
+        { "type": "tile", "settings": { "label": "Gym", "size": "small" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
