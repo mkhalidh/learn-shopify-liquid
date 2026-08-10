@@ -26,4 +26,4 @@ The full, working code for this sub-step is saved inside the [`theme`](./theme) 
 
 **My metafields do not show up in the Product Details tab.** Same gotcha as Step 08, check the exact namespace shown in Admin's Custom data screen matches `custom`.
 
-**Next sub-step:** 12d, The category page (coming soon)
+**Next sub-step:** [12d, The category page](../step12d_category_page)
