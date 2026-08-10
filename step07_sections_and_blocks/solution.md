@@ -26,7 +26,7 @@ Create a file named `custom-hero.liquid` inside the `sections` folder, and put t
 {
   "name": "Custom Hero",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Welcome to our store" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Welcome !!" },
     { "type": "text", "id": "subheading", "label": "Subheading" },
     { "type": "text", "id": "button_label", "label": "Button label" },
     { "type": "url", "id": "button_link", "label": "Button link" },
