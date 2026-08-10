@@ -18,27 +18,39 @@ You do not need any coding experience for this to make sense. We are starting fr
 
 Before we look at any code, let us set up a safe place where you can actually try it, step by step. You do not need to touch any theme files yet. Shopify's own themes already include a simple, safe tool for testing small pieces of Liquid code.
 
-Follow these steps exactly, in order.
+Follow these steps exactly, in order. The exact names of some buttons can differ slightly depending on which version of Shopify you are using, so screenshots are included below for each stage.
 
 1. Open your web browser and log in to your store's Admin panel.
-2. On the left side of the screen, click on the words Online Store.
-3. Click on Themes.
-4. Find the theme that is currently active. It will usually have a label that says Current theme, and it will have a button next to it called Customize. Click that Customize button.
-5. This opens a new screen called the Theme Editor. You should see a preview of your homepage in the middle of the screen, and a list of sections on the left side.
-6. In the list of sections on the left side, click on any section that already exists on the page.
-7. Look for a button that says Add block, and click it.
-8. A list of block types will appear. Look for one called Custom Liquid, and click on it. If you do not see Custom Liquid inside this list, click the button called Add section instead, near the top of the sections list, and look for Custom Liquid there.
-9. A new block will be added to the page, and a text box will appear where you can type Liquid code.
-10. Click inside that text box, and type or paste the Liquid code you want to try. To check that everything is working, start with this simple line.
+2. On the left side of the screen, click on Online Store. This takes you straight to your theme's page.
+3. Find your active theme, and click the button next to it that says Edit theme. On older versions of Shopify, this same button may instead say Customize, it does exactly the same thing.
+
+![The Online Store screen in Shopify Admin, showing the active Horizon theme with the Edit theme button](./images/theme-list-edit-theme-button.png)
+
+4. This opens the Theme Editor. In the middle of the screen you will see a live preview of your homepage. On the left side, you will see a list of everything on the page, grouped by name, such as Announcement bar, Header, and a group called Template, which contains Hero and other sections.
+5. Click on any section in that list, for example Hero, to expand it. Once expanded, you should see a blue link with a plus icon that says Add block, along with anything already inside that section.
+6. Click that Add block link.
+
+![The Theme Editor with the Hero section expanded, showing the Add block link above its existing content](./images/theme-editor-hero-add-block.png)
+
+7. A search box will pop up, with two tabs near the top labeled Blocks and Apps. Type the word custom into the search box.
+8. Under a heading called Custom, you will see an option called Custom Liquid, with a small code icon next to it. Click it.
+
+![The Add block search box after typing custom, showing the Custom Liquid option under a Custom heading](./images/add-block-search-custom-liquid.png)
+
+9. A new panel opens on the left side, titled Custom Liquid, with a box underneath it labeled Liquid code. This is where you type your Liquid code, not directly on the page itself.
+10. Click inside that Liquid code box, and type or paste the Liquid code you want to try. To check that everything is working, start with this simple line.
 
 ```liquid
-<p>{{ "Welcome to my store" }}</p>
+<p>{{ "This is my store" }}</p>
 ```
 
-11. Look at the preview in the middle of the screen. It will update automatically, showing you the result of your code. If everything is working, you should see the sentence "Welcome to my store" appear on the page.
+11. Look at the live preview on the right side of the screen. It will update automatically, showing you the result of your code. If everything is working, you should see the sentence "This is my store" appear on the page.
+
+![The Custom Liquid panel with the code typed in, and the live preview on the right showing the result on the page](./images/custom-liquid-code-box-result.png)
+
 12. When you want to save your work, click the Save button, usually found at the top right of the screen.
 
-If your theme does not have a Custom Liquid option anywhere, do not worry. You can also test your code using a different method. Go back to Online Store, then Themes, then click the three dots next to your theme, then click Edit code. Open the file called `index.liquid` inside the `templates` folder, or any section file you can find, and carefully add your test code near an existing line, without deleting anything that was already there. Save the file using the Save button, then open your storefront preview to see the result. Please only use this second method if the first one truly does not work for you, since it is easier to accidentally break something this way.
+If your theme does not have a Custom Liquid option anywhere, do not worry. You can also test your code using a different method. Go back to Online Store, then click the three dots next to your theme, then click Edit code. Open the file called `index.liquid` inside the `templates` folder, or any section file you can find, and carefully add your test code near an existing line, without deleting anything that was already there. Save the file using the Save button, then open your storefront preview to see the result. Please only use this second method if the first one truly does not work for you, since it is easier to accidentally break something this way.
 
 We will use this same method throughout Step 02, Step 03, and Step 04.
 
