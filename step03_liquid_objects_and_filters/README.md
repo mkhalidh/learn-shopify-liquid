@@ -49,13 +49,31 @@ You can read this as, open the `product` folder, then open its `featured_image` 
 
 It is important to know that an object is only filled with real information on the pages where it makes sense to use it. The `product` object only exists on a product page, since there is no single product to fill it with anywhere else. You will see this happen for real, using your own store, in Step 06.
 
-**Try this now.** If you are viewing this on an actual product page on your storefront, open the Custom Liquid block and type the following line, then save.
+**Try this now.** For this one, you need to be looking at an actual product page inside the Theme Editor, not the homepage. Here is how to switch to one.
+
+1. Open the Theme Editor, the same way you did in Step 02.
+2. Near the top of the screen, click on the small dropdown that currently says Home page.
+3. A list of page types will appear, such as Home page, Products, Collections, Cart, and more. Click on Products.
+4. Pick any one product from the list, for example the default product your store came with. The Theme Editor will now show that product's page instead of your homepage.
+
+![The page switcher dropdown in the Theme Editor, open and showing Home page, Products, Collections, and other page types to choose from](./images/switch-to-product-page.png)
+
+5. Now click on a section on this product page, click Add block, and search for Custom Liquid, the same way you did in Step 02.
+
+![The Add block search box while viewing a product page, showing Custom Liquid found by typing cust](./images/add-block-search-on-product-page.png)
+
+6. In the Liquid code box, type the following line, then save.
 
 ```liquid
-<p>{{ product.title }}</p>
+{{ product.title }}
+{{ product.price }}
 ```
 
-**What you should see.** You should see the real title of that specific product printed on the page. If you place this same block on your homepage instead, it may print nothing at all, since there is no `product` object available there. This is expected, and it is exactly the point being explained above.
+![The Custom Liquid code box on a product page with product.title and product.price typed in](./images/product-title-price-code-result.png)
+
+**What you should see.** You should see the real title and the real price of that specific product printed on the page. The price will show as a plain number, such as `1000`, not as a nicely formatted price like $10.00. That is expected here too. We have not used the `money` filter yet, that comes up next, and it is exactly what fixes this.
+
+If you place this same block on your homepage instead, it may print nothing at all, since there is no `product` object available there. This is expected, and it is exactly the point being explained above.
 
 ---
 
