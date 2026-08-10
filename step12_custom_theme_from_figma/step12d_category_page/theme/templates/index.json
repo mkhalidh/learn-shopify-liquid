@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "hero": { "type": "hero" },
+    "brand_strip": { "type": "brand-strip" },
+    "new_arrivals": {
+      "type": "product-grid",
+      "settings": { "heading": "NEW ARRIVALS" }
+    },
+    "top_selling": {
+      "type": "product-grid",
+      "settings": { "heading": "TOP SELLING" }
+    },
+    "category_grid": { "type": "category-grid" },
+    "testimonials": { "type": "testimonials" }
+  },
+  "order": ["hero", "brand_strip", "new_arrivals", "top_selling", "category_grid", "testimonials"]
+}

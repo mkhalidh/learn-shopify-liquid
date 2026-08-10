@@ -1,0 +1,51 @@
+<section class="testimonials">
+  <h2 class="testimonials__heading">{{ section.settings.heading }}</h2>
+
+  <div class="testimonials__cards">
+    {% for block in section.blocks %}
+      <div class="testimonial-card" {{ block.shopify_attributes }}>
+        <div class="testimonial-card__stars">
+          {% for i in (1..5) %}
+            {% if i <= block.settings.rating %}★{% else %}☆{% endif %}
+          {% endfor %}
+        </div>
+        <p class="testimonial-card__name">
+          {{ block.settings.name }}
+          {% if block.settings.verified %}<span class="testimonial-card__verified" title="Verified buyer">✓</span>{% endif %}
+        </p>
+        <p class="testimonial-card__quote">&ldquo;{{ block.settings.quote }}&rdquo;</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "OUR HAPPY CUSTOMERS" }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Customer name", "default": "Sarah M." },
+        { "type": "range", "id": "rating", "label": "Rating out of 5", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "checkbox", "id": "verified", "label": "Show verified badge", "default": true },
+        { "type": "textarea", "id": "quote", "label": "Quote", "default": "I'm blown away by the quality and style of the clothes I received." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        { "type": "testimonial" },
+        { "type": "testimonial" },
+        { "type": "testimonial" }
+      ]
+    }
+  ]
+}
+{% endschema %}

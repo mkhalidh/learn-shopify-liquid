@@ -1,0 +1,111 @@
+<nav class="breadcrumb">
+  <a href="/">Home</a>
+  <span>/</span>
+  <span>{{ collection.title }}</span>
+</nav>
+
+<div class="collection">
+  <aside class="collection__sidebar">
+    <p class="collection__sidebar-heading">Filters</p>
+
+    <form id="FiltersForm">
+      {% for filter in collection.filters %}
+        <div class="filter-group">
+          <p class="filter-group__heading">{{ filter.label }}</p>
+
+          {% if filter.type == 'price_range' %}
+            <div class="filter-price">
+              <label>
+                Min
+                <input type="number" name="{{ filter.min_value.param_name }}" value="{{ filter.min_value.value }}" placeholder="{{ filter.range_min | money }}">
+              </label>
+              <label>
+                Max
+                <input type="number" name="{{ filter.max_value.param_name }}" value="{{ filter.max_value.value }}" placeholder="{{ filter.range_max | money }}">
+              </label>
+            </div>
+          {% else %}
+            <div class="filter-values {% if filter.label == 'Color' %}filter-values--swatches{% endif %}">
+              {% for value in filter.values %}
+                <label class="filter-value {% if filter.label == 'Color' %}filter-value--swatch{% endif %}" {% if filter.label == 'Color' %}style="background: {{ value.label | downcase }};"{% endif %}>
+                  <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}" {% if value.active %}checked{% endif %}>
+                  {% unless filter.label == 'Color' %}{{ value.label }} ({{ value.count }}){% endunless %}
+                </label>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+
+      <button type="submit" class="filter-apply-button">Apply Filter</button>
+    </form>
+  </aside>
+
+  <div class="collection__main">
+    {% paginate collection.products by 9 %}
+      <div class="collection__toolbar">
+        <p>Showing {{ paginate.current_offset | plus: 1 }}-{{ paginate.current_offset | plus: paginate.page_size | at_most: paginate.items }} of {{ paginate.items }} Products</p>
+
+        <form id="SortForm">
+          <select name="sort_by" onchange="this.form.submit()">
+            <option value="best-selling" {% if collection.sort_by == 'best-selling' %}selected{% endif %}>Sort by: Most Popular</option>
+            <option value="price-ascending" {% if collection.sort_by == 'price-ascending' %}selected{% endif %}>Sort by: Price, low to high</option>
+            <option value="price-descending" {% if collection.sort_by == 'price-descending' %}selected{% endif %}>Sort by: Price, high to low</option>
+            <option value="created-descending" {% if collection.sort_by == 'created-descending' %}selected{% endif %}>Sort by: Newest</option>
+          </select>
+        </form>
+      </div>
+
+      <div class="collection__grid">
+        {% for product in collection.products %}
+          <a href="{{ product.url }}" class="product-card">
+            <div class="product-card__image">
+              {% if product.featured_image %}
+                <img src="{{ product.featured_image | image_url: width: 400 }}" alt="{{ product.featured_image.alt | default: product.title }}" loading="lazy">
+              {% endif %}
+              {% unless product.available %}
+                <span class="product-card__badge">Sold out</span>
+              {% endunless %}
+            </div>
+            <p class="product-card__title">{{ product.title }}</p>
+            <p class="product-card__price">
+              {{ product.price | money }}
+              {% if product.compare_at_price > product.price %}
+                <span class="product-card__compare-price">{{ product.compare_at_price | money }}</span>
+              {% endif %}
+            </p>
+          </a>
+        {% else %}
+          <p>No products match these filters yet.</p>
+        {% endfor %}
+      </div>
+
+      {% if paginate.pages > 1 %}
+        <nav class="pagination">
+          {% if paginate.previous %}
+            <a href="{{ paginate.previous.url }}" class="pagination__button">Previous</a>
+          {% endif %}
+
+          {% for part in paginate.parts %}
+            {% if part.is_link %}
+              <a href="{{ part.url }}" class="pagination__number">{{ part.title }}</a>
+            {% else %}
+              <span class="pagination__number pagination__number--active">{{ part.title }}</span>
+            {% endif %}
+          {% endfor %}
+
+          {% if paginate.next %}
+            <a href="{{ paginate.next.url }}" class="pagination__button">Next</a>
+          {% endif %}
+        </nav>
+      {% endif %}
+    {% endpaginate %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Main collection",
+  "settings": []
+}
+{% endschema %}
