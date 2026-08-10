@@ -26,4 +26,4 @@ This sub-step is a hands on build, not a puzzle with one exact answer, since the
 
 **My CSS changes are not showing up.** Confirm `layout/theme.liquid` correctly links to `base.css` using `{{ 'base.css' | asset_url | stylesheet_tag }}`, and that you saved the CSS file itself after editing it.
 
-**Next sub-step:** 12b, The homepage (coming soon)
+**Next sub-step:** [12b, The homepage](../step12b_homepage)

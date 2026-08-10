@@ -4,7 +4,7 @@
 
 **Time needed:** 3 to 4 hours
 **What you need before this step:** [Step 07, Sections, blocks, and the Theme Editor](../../step07_sections_and_blocks)
-**Next sub-step:** 12b, The homepage (coming soon)
+**Next sub-step:** [12b, The homepage](../step12b_homepage)
 
 ---
 
@@ -577,4 +577,4 @@ A complete, working copy of the theme exactly as it should look at the end of th
 
 ---
 
-**Next sub-step:** 12b, The homepage (coming soon)
+**Next sub-step:** [12b, The homepage](../step12b_homepage)
