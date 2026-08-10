@@ -29,8 +29,13 @@ Follow these steps exactly, in order.
 7. Look for a button that says Add block, and click it.
 8. A list of block types will appear. Look for one called Custom Liquid, and click on it. If you do not see Custom Liquid inside this list, click the button called Add section instead, near the top of the sections list, and look for Custom Liquid there.
 9. A new block will be added to the page, and a text box will appear where you can type Liquid code.
-10. Click inside that text box, and type or paste the Liquid code you want to try.
-11. Look at the preview in the middle of the screen. It will update automatically, showing you the result of your code.
+10. Click inside that text box, and type or paste the Liquid code you want to try. To check that everything is working, start with this simple line.
+
+```liquid
+<p>{{ "Welcome to my store" }}</p>
+```
+
+11. Look at the preview in the middle of the screen. It will update automatically, showing you the result of your code. If everything is working, you should see the sentence "Welcome to my store" appear on the page.
 12. When you want to save your work, click the Save button, usually found at the top right of the screen.
 
 If your theme does not have a Custom Liquid option anywhere, do not worry. You can also test your code using a different method. Go back to Online Store, then Themes, then click the three dots next to your theme, then click Edit code. Open the file called `index.liquid` inside the `templates` folder, or any section file you can find, and carefully add your test code near an existing line, without deleting anything that was already there. Save the file using the Save button, then open your storefront preview to see the result. Please only use this second method if the first one truly does not work for you, since it is easier to accidentally break something this way.
