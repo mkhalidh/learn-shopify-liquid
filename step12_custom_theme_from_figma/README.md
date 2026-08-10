@@ -29,13 +29,13 @@ Unlike the rest of this course, where each step is a short, separate lesson, thi
 | Sub-step | What we build | Matches which part of the Figma file |
 |---|---|---|
 | [12a](./step12a_setup_and_layout) | A blank theme, and the shared layout, header, and footer | The navigation bar and footer, which appear on every page |
-| 12b | The homepage | The Homepage frame: hero, new arrivals, top selling, browse by dress style, testimonials |
+| [12b](./step12b_homepage) | The homepage | The Homepage frame: hero, new arrivals, top selling, browse by dress style, testimonials |
 | 12c | The product page | The Product Detail Page frame |
 | 12d | The category page | The Category Page frame |
 | 12e | The cart page | The Cart Page frame |
 | 12f | Publishing the finished theme | Making the theme ready to hand off or go live |
 
-Sub-steps 12b through 12f are being written next, and will appear here as they are ready. Start with 12a.
+Sub-steps 12c through 12f are being written next, and will appear here as they are ready. Start with 12a.
 
 ---
 
