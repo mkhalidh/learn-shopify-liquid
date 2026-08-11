@@ -81,7 +81,7 @@ Add the following block to the very bottom of your `base.css` file. This single 
 
   .site-footer__newsletter {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
     padding: 28px;
   }
 
@@ -119,6 +119,7 @@ Add the following block to the very bottom of your `base.css` file. This single 
 
   .collection {
     flex-direction: column;
+    align-items: stretch;
   }
 
   .collection__sidebar {
@@ -127,6 +128,7 @@ Add the following block to the very bottom of your `base.css` file. This single 
 
   .cart {
     flex-direction: column;
+    align-items: stretch;
   }
 
   .order-summary {
@@ -136,6 +138,8 @@ Add the following block to the very bottom of your `base.css` file. This single 
 ```
 
 A few of these choices are worth explaining. `flex-direction: column` is used repeatedly, since a layout that sits side by side on a wide screen, like the hero's text and image, or the product page's gallery and info, almost always needs to stack on top of each other on a narrow one. `.site-header__nav { display: none; }` hides the full navigation links entirely on mobile, which is a deliberate, honest simplification. A real, polished theme would replace this with a hamburger menu, a small icon that opens the same links in a slide out panel, which is genuinely more code than fits cleanly into this lesson, and is a great next skill to research and add yourself once you are comfortable with everything this course has taught so far.
+
+Notice that `.hero`, `.collection`, `.cart`, and `.site-footer__newsletter` each also add `align-items: stretch` alongside `flex-direction: column`. This fixes a real, easy to miss flexbox bug. Their desktop rules set `align-items: center` or `align-items: flex-start`, meaning, on a wide screen, when two things sit side by side, line them up in the middle or at the top. Once `flex-direction` switches to `column` on a narrow screen, that same `align-items` value now controls the horizontal direction instead of the vertical one, since the two axes have swapped. Left unfixed, each stacked child shrinks to only as wide as its own content needs, instead of stretching to fill the screen, which is exactly what causes a heading to render at close to its full, unwrapped width and get visually cut off at the edge of a phone screen, rather than wrapping onto multiple lines properly. Whenever you flip a flex container to `column` for a mobile layout, always check what its `align-items` value is doing on the new axis, and add `align-items: stretch` if the children need to fill the full width.
 
 **What you should see.** Open your browser's devtools, the same tool from Step 09, and use its device toolbar, usually a small icon that looks like a phone and a tablet, to preview your storefront at a narrow width. Every page should now stack cleanly, with no horizontal scrolling and no overlapping elements.
 
