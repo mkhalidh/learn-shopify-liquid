@@ -11,6 +11,8 @@ This sub-step is a final polish and checklist task, not a puzzle with one exact 
 
 ## Common mistakes and how to fix them
 
+**A heading or block of text gets cut off at the edge of the screen on mobile, instead of wrapping.** This is almost always the same bug: a flex container was switched to `flex-direction: column` for mobile, but its `align-items` value, set for the desktop side by side layout, was left in place. Once the direction flips, that `align-items` value applies to the new horizontal axis, and shrinks each stacked child down to its own content width instead of stretching it to fill the screen. Add `align-items: stretch` to the same mobile rule that sets `flex-direction: column`, and it fills the width correctly again.
+
 **My layout looks fine in devtools, but broken on my real phone.** Devtools device previews are a close approximation, not a perfect match. Always do a final check on a real device if you have one, since real mobile browsers can render fonts and spacing very slightly differently.
 
 **Publishing did not seem to change anything on my storefront.** Make sure you are visiting your store's real, public web address, not a preview or admin link, and try a hard refresh, holding Shift while clicking refresh, since your browser may have cached the previous theme's files.

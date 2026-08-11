@@ -2,7 +2,11 @@
   <h2 class="product-grid__heading">{{ section.settings.heading }}</h2>
 
   <div class="product-grid__items">
-    {% assign products = section.settings.collection.products %}
+    {% if section.settings.collection %}
+      {% assign products = section.settings.collection.products %}
+    {% else %}
+      {% assign products = collections.all.products %}
+    {% endif %}
     {% for product in products limit: section.settings.products_to_show %}
       <a href="{{ product.url }}" class="product-card">
         <div class="product-card__image">
