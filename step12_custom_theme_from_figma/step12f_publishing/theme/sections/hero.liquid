@@ -21,6 +21,8 @@
         alt="{{ section.settings.image_alt | default: section.settings.heading }}"
         loading="eager"
       >
+    {% else %}
+      <div class="image-placeholder">Add a hero image in the Theme Editor</div>
     {% endif %}
   </div>
 </section>
