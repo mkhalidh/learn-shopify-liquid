@@ -38,9 +38,9 @@ mkdir layout templates sections snippets assets config locales
 
 A Shopify theme will not run at all unless a few specific files exist, even if they are mostly empty. Before creating each one, let us be clear about what it actually does and why Shopify needs it, not just what to type into it.
 
-**`config/settings_schema.json`, and why it exists.** Every theme needs at least one file describing its own theme wide settings, things like a favicon, a color scheme, or a font choice, that live under "Theme settings" in the Theme Editor, separate from any one section. Even if you are not adding any custom settings yet, Shopify still requires this file to exist, with at least a `theme_info` entry identifying the theme's name, author, and version. Without it, Shopify does not recognize the folder as a valid theme at all.
+**`config/settings_schema.json`, and why it exists.** Every theme needs at least one file describing its own theme wide settings, things like a favicon, a color scheme, or a font choice, that live under "Theme settings" in the Theme Editor, separate from any one section. Even if you are not adding any custom settings yet, Shopify still requires this file to exist, with a `theme_info` entry identifying the theme's name, author, version, and two working web addresses for its documentation and support. Without any one of these, Shopify refuses to accept the theme, and `shopify theme push` will show a real error naming exactly which field is missing.
 
-Inside `config`, create a new file named `settings_schema.json`, and put the following inside it. This is the absolute minimum this file is allowed to contain.
+Inside `config`, create a new file named `settings_schema.json`, and put the following inside it. This is the smallest version of this file Shopify will actually accept. Since this is a practice project, the documentation and support links simply point back to this course's own repository, which is a perfectly normal thing to do for a theme that is not being sold or distributed publicly.
 
 ```json
 [
@@ -48,7 +48,9 @@ Inside `config`, create a new file named `settings_schema.json`, and put the fol
     "name": "theme_info",
     "theme_name": "Figma Shop Theme",
     "theme_author": "You",
-    "theme_version": "1.0.0"
+    "theme_version": "1.0.0",
+    "theme_documentation_url": "https://github.com/mkhalidh/learn-shopify-liquid",
+    "theme_support_url": "https://github.com/mkhalidh/learn-shopify-liquid"
   }
 ]
 ```

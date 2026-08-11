@@ -27,6 +27,8 @@ This sub-step is a hands on build, not a puzzle with one exact answer, since the
 
 **My page is completely blank, with an error instead of the placeholder message.** This almost always means one of the required files is missing or misspelled, most often `config/settings_schema.json` or `templates/index.json`. Check the exact file names and folder names again, spelling and capitalization both matter.
 
+**Running `shopify theme push` shows an error naming `theme_documentation_url` as required.** This means your `theme_info` entry is missing the `theme_documentation_url` and `theme_support_url` fields shown in Part 3. Both need to be present, even if, like in this project, they simply point back to your own repository rather than a real published theme's documentation.
+
 **My fonts still look like the browser default, not Clash Display or Satoshi.** Double check the two `<link>` tags from Fontshare are inside `<head>`, above where `base.css` loads, and that the font family names in your CSS exactly match what Fontshare's embed code uses, usually `'Satoshi'` and `'Clash Display'`.
 
 **My header shows no navigation links at all.** This means the linklist named in your header's `menu` setting does not exist in Admin yet. Go to Online Store, then Navigation, and confirm a menu with the handle `main-menu` exists, which is what a menu named exactly "Main menu" automatically becomes, and that it has the four real links from Part 7.

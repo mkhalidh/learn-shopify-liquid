@@ -3,6 +3,8 @@
     "name": "theme_info",
     "theme_name": "Figma Shop Theme",
     "theme_author": "You",
-    "theme_version": "1.0.0"
+    "theme_version": "1.0.0",
+    "theme_documentation_url": "https://github.com/mkhalidh/learn-shopify-liquid",
+    "theme_support_url": "https://github.com/mkhalidh/learn-shopify-liquid"
   }
 ]
