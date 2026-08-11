@@ -30,7 +30,69 @@ A website is called responsive when its layout adapts to the size of the screen 
 
 768px is a common, sensible cutoff, roughly where a tablet or phone screen ends and a small laptop begins. It is a reasonable standard choice, not a value pulled from the Figma file itself. The Figma file's real mobile frames are 390px wide, and you can use the Inspect panel, exactly as you have throughout this module, to check exact mobile spacing and font sizes on those frames, and refine the numbers below with your own measurements, as part of this sub-step's exercise.
 
-## Part 3: Making every page respond to a smaller screen
+## Part 3: A few global safety rules, and a genuine flexbox gotcha
+
+Before the media query itself, add these rules near the very top of `base.css`, right after the existing `* { box-sizing: border-box; }` rule.
+
+```css
+html {
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  font-family: 'Satoshi', sans-serif;
+  color: #000008;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+p {
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+```
+
+Each of these is a small, defensive habit worth having in every project, not just this one. `img, svg { max-width: 100%; }` stops any image from ever rendering wider than its container, using its own natural, full size. `overflow-wrap: break-word` on headings and paragraphs means that even one unusually long word, a long product name or a long email address, will break onto a new line instead of forcing the page wider than the screen. `overflow-x: hidden` on `html` and `body` is a genuine last line of defense, catching anything that still manages to overflow by a pixel or two despite every other fix, without hiding a real layout problem the way it would if it were your only fix.
+
+There is also one more, easy to miss bug worth understanding properly, since it explains problems that can look identical to the `align-items` issue from before, but are not fixed by it. Flex items have a default `min-width` of `auto`, not `0`. In plain terms, this means a flex item, by default, refuses to shrink smaller than its own content's natural minimum width, even when you tell it to grow or shrink with `flex: 1`, and even when its parent correctly stretches it. A text input is a classic example, since browsers give inputs a fairly wide built in minimum size. Add `min-width: 0` directly to `.hero__text`, `.hero__image`, and `.site-header__search`, and to the `input` inside `.site-header__search`, next to their existing `flex: 1` or `width: 100%` rules.
+
+```css
+.hero__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.hero__image {
+  flex: 1;
+  min-width: 0;
+}
+```
+
+```css
+.site-header__search {
+  flex: 1;
+  min-width: 0;
+  /* the rest of this rule stays the same */
+}
+
+.site-header__search input {
+  width: 100%;
+  min-width: 0;
+  /* the rest of this rule stays the same */
+}
+```
+
+The rule of thumb worth keeping from this: whenever a flex child holding real text or an input still overflows, even after you have correctly set `flex: 1` and stretched its parent, check for a missing `min-width: 0` before assuming anything else is wrong.
+
+## Part 4: Making every page respond to a smaller screen
 
 Add the following block to the very bottom of your `base.css` file. This single media query touches every section you have built across this entire module, header, hero, product grids, category grid, testimonials, footer, the product page, the category page, and the cart page.
 
@@ -143,7 +205,7 @@ Notice that `.hero`, `.collection`, `.cart`, and `.site-footer__newsletter` each
 
 **What you should see.** Open your browser's devtools, the same tool from Step 09, and use its device toolbar, usually a small icon that looks like a phone and a tablet, to preview your storefront at a narrow width. Every page should now stack cleanly, with no horizontal scrolling and no overlapping elements.
 
-## Part 4: A full, final check across the whole theme
+## Part 5: A full, final check across the whole theme
 
 Before publishing anything, walk through this checklist on your unpublished theme in Admin, using both a normal desktop view and your browser's mobile device toolbar.
 
@@ -154,7 +216,7 @@ Before publishing anything, walk through this checklist on your unpublished them
 - Click "Go to Checkout," and confirm it correctly leads to Shopify's real checkout page.
 - Check that every image across the theme has real, meaningful alt text, not left blank.
 
-## Part 5: Actually publishing the theme
+## Part 6: Actually publishing the theme
 
 Everything so far has stayed on a safe, unpublished theme. Making a theme live means it becomes the actual, real storefront that visitors see when they visit your store's web address. This is a genuinely consequential action, so only do this once you are confident the checklist above is complete, and ideally only on a development store meant for practice, not a store with real, paying customers.
 
@@ -171,8 +233,8 @@ Everything so far has stayed on a safe, unpublished theme. Making a theme live m
 
 1. Open the mobile frames in the Figma file for the Homepage, Product Detail Page, Category Page, and Cart, and use the Inspect panel to check at least three real spacing or font size values on each, adjusting your media query's numbers to match more closely.
 2. Test your theme's mobile layout on a real phone, if you have one, not only your browser's device toolbar, and note anything that still looks wrong.
-3. Complete the full checklist from Part 4, on both desktop and mobile.
-4. If you are comfortable doing so, publish your theme, following Part 5, and visit your store's real storefront address to confirm it looks correct.
+3. Complete the full checklist from Part 5, on both desktop and mobile.
+4. If you are comfortable doing so, publish your theme, following Part 6, and visit your store's real storefront address to confirm it looks correct.
 
 **When you are done, check your work here:** [solution.md](./solution.md)
 
