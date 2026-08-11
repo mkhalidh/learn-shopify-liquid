@@ -2,10 +2,28 @@
   box-sizing: border-box;
 }
 
+html {
+  overflow-x: hidden;
+}
+
 body {
   margin: 0;
+  overflow-x: hidden;
   font-family: 'Satoshi', sans-serif;
   color: #000008;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+p {
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 h1, h2, h3, .site-header__logo {
@@ -48,6 +66,7 @@ h1, h2, h3, .site-header__logo {
 
 .site-header__search {
   flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -63,6 +82,7 @@ h1, h2, h3, .site-header__logo {
   font-size: 16px;
   font-family: 'Satoshi', sans-serif;
   width: 100%;
+  min-width: 0;
 }
 
 .site-header__search input::placeholder {
@@ -239,6 +259,7 @@ h1, h2, h3, .site-header__logo {
 
 .hero__text {
   flex: 1;
+  min-width: 0;
 }
 
 .hero__heading {
@@ -297,6 +318,7 @@ h1, h2, h3, .site-header__logo {
 
 .hero__image {
   flex: 1;
+  min-width: 0;
 }
 
 .hero__image img {
